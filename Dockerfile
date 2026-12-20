@@ -22,7 +22,7 @@
 #   * libssl-dev    — libnetworkit.so pulls in libcurl/libssl transitively.
 #   * pkg-config    — icebug-rust's build.rs probes Arrow via pkg-config.
 # 1.90 satisfies the rustc >= 1.88 floor set by cxx 1.0.202 / time 0.3.55
-# (pulled in transitively via lbug 0.22.1) and tracks one stable
+# (pulled in transitively via lbug 0.24.0) and tracks one stable
 # behind current.
 FROM rust:1.90-trixie AS builder
 
@@ -98,7 +98,7 @@ USER root
 # image: libnetworkit.so (and the dlopen'd algo extension) need them at
 # runtime. libstdc++6 / libgcc-s1 keep the lbug C++ bridge happy.
 # libpq5 is the dlopen'd pg_client extension's client library (plus its
-# auto-pulled krb5/ldap/sasl/gnutls chain). libadbc-driver-manager112 is
+# auto-pulled krb5/ldap/sasl/gnutls chain). libadbc-driver-manager113 is
 # the ADBC driver manager the dlopen'd adbc extension links against
 # (from the same Arrow repo; ADBC drivers themselves come via `dbc`).
 # Extensions themselves are NOT
@@ -114,7 +114,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
     && apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates libstdc++6 libgcc-s1 \
-        libgomp1 libarrow2600 libssl3t64 libpq5 libadbc-driver-manager112 \
+        libgomp1 libarrow2600 libssl3t64 libpq5 libadbc-driver-manager113 \
     && rm -rf /var/lib/apt/lists/* \
     && useradd -m -u 10001 appuser \
     && mkdir -p /data \

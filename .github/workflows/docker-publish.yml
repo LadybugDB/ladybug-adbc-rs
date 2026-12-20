@@ -44,7 +44,7 @@ jobs:
             build-essential cmake pkg-config \
             libssl-dev \
             libarrow-dev \
-            libadbc-driver-manager112
+            libadbc-driver-manager113
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -60,8 +60,8 @@ jobs:
 
   # Native per-arch builds (no QEMU emulation — compiling this repo under
   # QEMU took ~2.5h). The merge job assembles the manifest list.
-  # NOTE: arm64 is parked until the next release: the Arrow apt repo has no
-  # libadbc-driver-manager112 for arm64, so the runtime layer fails there
+  # NOTE: arm64 is still parked: the Arrow apt repo has no
+  # libadbc-driver-manager113 for arm64, so the runtime layer fails there
   # ("Unable to locate package"). To re-enable, add back:
   #   - platform: linux/arm64
   #     runs-on: ubuntu-24.04-arm

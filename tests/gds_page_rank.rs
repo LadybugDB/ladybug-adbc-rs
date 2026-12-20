@@ -72,6 +72,7 @@ fn page_rank_rows(conn: &lbug::Connection, graph: &str) -> Vec<(i64, f64)> {
         ))
         .expect("GDS_PAGE_RANK call failed");
     for row in &mut result {
+        let row = row.expect("failed to convert GDS_PAGE_RANK row");
         let (Value::Int64(id), Value::Double(rank)) = (&row[0], &row[1]) else {
             panic!("unexpected GDS_PAGE_RANK row: {row:?}");
         };
@@ -138,6 +139,7 @@ fn gds_page_rank_star() {
             .query("MATCH (a:N)-[:E]->(b:N) RETURN a.id, b.id")
             .unwrap();
         for row in &mut result {
+            let row = row.expect("failed to convert edge row");
             let (Value::Int64(s), Value::Int64(t)) = (&row[0], &row[1]) else {
                 panic!("unexpected edge row: {row:?}");
             };

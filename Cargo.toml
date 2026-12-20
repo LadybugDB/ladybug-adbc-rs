@@ -36,15 +36,15 @@ name = "ladybug-bench-million"
 path = "src/bin/million_rows.rs"
 
 [dependencies]
-lbug = { version = "0.22.1", features = ["arrow"] }
+lbug = { version = "0.24.0", features = ["arrow"] }
 arrow = { version = "55", features = ["prettyprint"] }
 arrow-flight = "55"
-# icebug 13.2.0 speaks arrow 56 (`arrow-array`/`arrow-buffer` 56.x) —
+# icebug 13.5.0 speaks arrow 56 (`arrow-array`/`arrow-buffer` 56.x) —
 # lbug hands us batches built with its own `arrow` 55, so the icebug
 # bridge needs the 56.x crate as a separate alias to keep both in the
 # same build without an upcast collision.
 arrow56 = { package = "arrow", version = "56", default-features = false, features = ["ffi"] }
-icebug = { version = "=13.2.0", optional = true }
+icebug = { version = "=13.5.0", optional = true }
 tonic = { version = "0.12", features = ["transport"] }
 tokio = { version = "1", features = ["full"] }
 tokio-stream = { version = "0.1", features = ["net"] }

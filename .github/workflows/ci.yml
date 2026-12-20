@@ -39,7 +39,7 @@ jobs:
             build-essential cmake pkg-config \
             libssl-dev \
             libarrow-dev \
-            libadbc-driver-manager112
+            libadbc-driver-manager113
 
       - uses: dtolnay/rust-toolchain@stable
         with:
